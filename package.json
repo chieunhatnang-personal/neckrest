@@ -1,0 +1,36 @@
+{
+  "name": "assrest",
+  "version": "1.0.0",
+  "description": "Windows system-tray rest reminder",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "postinstall": "node scripts/generate-icon.js",
+    "gen-icon": "node scripts/generate-icon.js",
+    "build": "electron-builder --win"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "build": {
+    "appId": "com.assrest.app",
+    "productName": "AssRest",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "assets/**/*"
+    ],
+    "win": {
+      "target": "portable",
+      "icon": "assets/icon.png"
+    }
+  },
+  "devDependencies": {
+    "electron": "^40.4.1",
+    "electron-builder": "^26.8.1"
+  }
+}
